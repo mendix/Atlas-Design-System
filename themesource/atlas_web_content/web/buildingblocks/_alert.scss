@@ -13,14 +13,32 @@
 
 .alert {
     margin-top: 0;
-    padding: var(--spacing-medium);
-    border: var(--border-width-default) solid;
-    border-radius: var(--border-radius-default);
-    padding: var(--spacing-medium);
+    padding: var(--mx-space-md);
+    border: var(--mx-border-width-default) solid;
+    border-radius: var(--mx-radius-default);
+}
+
+// Rules of Bootstrap's alert that the markup needs. Each selector stays below Bootstrap's own, so Atlas Legacy
+// (which carries Bootstrap) keeps the Atlas 4 look and these only apply without it.
+:where(.alert) {
+    margin-bottom: var(--mx-space-md);
+}
+
+.alert :where(h4) {
+    margin-top: 0;
+    color: inherit;
+}
+
+.alert > :where(p, ul) {
+    margin-bottom: 0;
+}
+
+.alert > :where(p + p) {
+    margin-top: var(--mx-space-xs);
 }
 
 .alert-icon {
-    font-size: var(--font-size-h3);
+    font-size: var(--mx-font-size-h3);
 }
 
 .alert-title {
@@ -34,6 +52,7 @@
 //Variations
 
 .alert-primary,
+.alert-info,
 .alert {
     color: var(--alert-primary-color);
     border-color: var(--alert-primary-border-color);
@@ -63,6 +82,6 @@
 //## Styling when component is in certain state
 //-------------------------------------------------------------------------------------------------------------------//
 .has-error .alert {
-    margin-top: var(--spacing-small);
+    margin-top: var(--mx-space-sm);
     margin-bottom: 0;
 }

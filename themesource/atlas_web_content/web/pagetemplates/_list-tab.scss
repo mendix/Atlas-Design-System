@@ -1,26 +1,26 @@
 .listtab-tabs.mx-tabcontainer {
-    background: var(--bg-color-secondary);
+    background: var(--mx-color-surface);
     .mx-tabcontainer-tabs {
-        background: var(--brand-primary);
+        background: var(--mx-color-primary);
         margin-bottom: 0;
         li {
             > a {
-                color: var(--font-color-contrast);
+                color: var(--mx-color-on-primary);
                 opacity: 0.6;
                 &:hover,
                 &:focus {
-                    color: var(--font-color-contrast);
+                    color: var(--mx-color-on-primary);
                 }
             }
             &.active {
                 > a {
                     opacity: 1;
-                    color: var(--font-color-contrast);
-                    border-color: var(--color-base);
+                    color: var(--mx-color-on-primary);
+                    border-color: var(--mx-color-on-primary);
                     &:hover,
                     &:focus {
-                        color: var(--font-color-contrast);
-                        border-color: var(--color-base);
+                        color: var(--mx-color-on-primary);
+                        border-color: var(--mx-color-on-primary);
                     }
                 }
             }
