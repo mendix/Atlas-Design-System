@@ -12,6 +12,10 @@
 @import "../../../theme/web/custom-variables";
 @import "variables"; // Sass names for modules and themes that still read them. No CSS output
 
+// Semantic tokens (--mx-*): names not final, see themes/_mx-tokens.scss
+@import "themes/mx-tokens";
+@include mx-tokens();
+
 //================================ Structure =================================\\
 
 @import "core/base/mixins/layout-spacing";
