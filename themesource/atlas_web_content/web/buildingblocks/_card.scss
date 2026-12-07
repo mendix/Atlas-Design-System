@@ -1,7 +1,7 @@
 //== Card components
 //-------------------------------------------------------------------------------------------------------------------//
 .card-body {
-    padding: var(--spacing-large);
+    padding: var(--mx-space-lg);
 }
 
 .card-overlay {
@@ -33,7 +33,7 @@
 }
 
 .card-icon {
-    font-size: var(--font-size-h1);
+    font-size: var(--mx-font-size-h1);
 }
 
 //== Variations
