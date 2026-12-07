@@ -1,0 +1,52 @@
+//
+// Atlas Legacy maps the semantic tokens of Atlas Core (--mx-*) onto their 4.x names, so Atlas Core's neutral
+// styling takes the Atlas 4 values. The new names read the old names, never the reverse (atlas-plan-tokens.md):
+// a theme that sets a 4.x name moves Atlas Core, Atlas Legacy and everything that reads the token.
+//
+// Plain :root wins over Atlas Core's :where(:root) defaults, whatever the module order.
+//
+// NOT FINAL: the token names wait for review (WC-3704). Keep this list in step with Atlas Core's
+// themes/_mx-tokens.scss.
+//
+@mixin atlas-legacy-mx-tokens() {
+    :root {
+        // Color
+        --mx-color-surface: var(--bg-color-secondary);
+        --mx-color-secondary: var(--brand-default);
+        --mx-color-text: var(--font-color-default);
+        --mx-color-text-heading: var(--font-color-header);
+        --mx-color-text-muted: var(--font-color-detail);
+        --mx-color-border: var(--border-color-default);
+
+        // Border width and spacing
+        --mx-border-width-default: var(--border-width-default);
+        --mx-space-2xs: var(--spacing-smallest);
+        --mx-space-xs: var(--spacing-smaller);
+        --mx-space-sm: var(--spacing-small);
+        --mx-space-md: var(--spacing-medium);
+
+        // App shell: the bar roles of Atlas 4
+        @each $role in primary, secondary {
+            --mx-shell-#{$role}-bg: var(--bar-#{$role}-bg);
+            --mx-shell-#{$role}-bg-hover: var(--bar-#{$role}-bg-hover);
+            --mx-shell-#{$role}-bg-active: var(--bar-#{$role}-bg-active);
+            --mx-shell-#{$role}-text: var(--bar-#{$role}-color);
+            --mx-shell-#{$role}-text-hover: var(--bar-#{$role}-color-hover);
+            --mx-shell-#{$role}-text-active: var(--bar-#{$role}-color-active);
+            --mx-shell-#{$role}-text-muted: var(--bar-#{$role}-sub-color);
+            --mx-shell-#{$role}-title: var(--bar-#{$role}-title-color);
+            --mx-shell-#{$role}-border: var(--bar-#{$role}-border-color);
+            --mx-shell-#{$role}-edge: var(--bar-#{$role}-edge);
+        }
+
+        // App shell sizes
+        --mx-shell-sidebar-width: var(--navsidebar-width-open);
+        --mx-shell-sidebar-width-collapsed: var(--navsidebar-width-closed);
+        --mx-shell-sidebar-duration: var(--navsidebar-animation-duration);
+        --mx-shell-sidebar-easing: var(--navsidebar-animation-function);
+        --mx-shell-topbar-height: var(--topbar-minimalheight);
+        --mx-shell-topbar-height-phone: var(--m-header-height);
+        --mx-shell-logo-width: var(--brand-logo-width);
+        --mx-shell-logo-height: var(--brand-logo-height);
+    }
+}

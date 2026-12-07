@@ -7,6 +7,14 @@
 // Atlas Legacy owns all the Sass it needs. It does not read Atlas Core's Sass variables, mixins or switches.
 //
 
+@import "variables";
+
+//============================= Semantic tokens ==============================\\
+
+// Atlas Core's --mx-* tokens take the Atlas 4 values (names not final)
+@import "mx-tokens";
+@include atlas-legacy-mx-tokens();
+
 //=============================== Bootstrap ================================\\
 
 @import "bootstrap/bootstrap";
@@ -23,3 +31,14 @@
 
 @import "extends";
 @include atlas-legacy-extends();
+
+//================================= Layouts ==================================\\
+
+@import "layouts/layout-atlas";
+@include atlas-legacy-layout-atlas();
+@import "layouts/layout-atlas-phone";
+@include atlas-legacy-layout-atlas-phone();
+@import "layouts/layout-atlas-responsive";
+@include atlas-legacy-layout-atlas-responsive();
+@import "layouts/layout-atlas-tablet";
+@include atlas-legacy-layout-atlas-tablet();
