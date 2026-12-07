@@ -1,0 +1,32 @@
+// Copy of Atlas Core 4.x layouts/_layout-atlas-phone.scss: the Atlas 4 look of the layouts.
+// Changes from the original: mixins are prefixed atlas-legacy-, breakpoints come from Atlas Legacy's own
+// variables, and the rules that Atlas Core 4 only emitted for the Dojo client ($use-modern-client false)
+// are left out.
+/* ==========================================================================
+   Atlas layout
+
+   Extra styling for phone layouts
+========================================================================== */
+@mixin atlas-legacy-layout-atlas-phone() {
+    .layout-atlas-phone {
+        .region-topbar {
+            min-height: var(--m-header-height);
+            border-style: none;
+            background: var(--m-header-bg);
+
+            &::before {
+                display: none;
+            }
+        }
+
+        .region-sidebar {
+            .mx-navigationtree .navbar-inner > ul > li > a {
+                .glyphicon,
+                .mx-icon-lined,
+                .mx-icon-filled {
+                    margin-right: var(--spacing-medium);
+                }
+            }
+        }
+    }
+}

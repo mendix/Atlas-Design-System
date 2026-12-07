@@ -1,0 +1,214 @@
+// Copy of Atlas Core 4.x layouts/_layout-atlas.scss: the Atlas 4 look of the layouts.
+// Changes from the original: mixins are prefixed atlas-legacy-, breakpoints come from Atlas Legacy's own
+// variables, and the rules that Atlas Core 4 only emitted for the Dojo client ($use-modern-client false)
+// are left out.
+// The logo size stays in Atlas Core, which reads the Sass $brand-logo setting.
+/* ==========================================================================
+   Atlas layout
+
+   The core stucture of all atlas layouts
+========================================================================== */
+// Bar roles. Each layout has one primary bar, which runs the full length of the screen and carries the app's
+// identity, and at most one secondary bar inside it. The theme sets the look of each role (--bar-primary-*,
+// --bar-secondary-*); the layouts decide which region plays which role.
+@mixin atlas-legacy-bar-role($role) {
+    --bar-bg: var(--bar-#{$role}-bg);
+    --bar-bg-hover: var(--bar-#{$role}-bg-hover);
+    --bar-bg-active: var(--bar-#{$role}-bg-active);
+    --bar-color: var(--bar-#{$role}-color);
+    --bar-color-hover: var(--bar-#{$role}-color-hover);
+    --bar-color-active: var(--bar-#{$role}-color-active);
+    --bar-sub-color: var(--bar-#{$role}-sub-color);
+    --bar-title-color: var(--bar-#{$role}-title-color);
+    --bar-border-color: var(--bar-#{$role}-border-color);
+    --bar-edge: var(--bar-#{$role}-edge);
+}
+
+@mixin atlas-legacy-layout-atlas() {
+    .layout-atlas {
+        // Toggle button
+        .toggle-btn {
+            & > img,
+            & > .glyphicon,
+            & > .mx-icon-lined,
+            & > .mx-icon-filled {
+                margin: 0;
+            }
+        }
+        .toggle-btn > .mx-icon-lined {
+            font-family: "Atlas_Core$Atlas";
+        }
+
+        .toggle-btn > .mx-icon-filled {
+            font-family: "Atlas_Core$Atlas_Filled";
+        }
+
+        .mx-scrollcontainer-open {
+            .expand-btn > img {
+                transform: rotate(180deg);
+            }
+        }
+
+        // Sidebar
+        .region-sidebar {
+            @include atlas-legacy-bar-role(primary);
+            // App name and keyboard focus ring follow the region's text colour: a theme's region or navigation
+            // colour first (themes built on the earlier variables), then the bar role
+            --bar-name-color: var(
+                --navbar-brand-name,
+                var(--navsidebar-color, var(--navigation-color, var(--bar-title-color)))
+            );
+            --focus-outline: 2px solid
+                var(--navsidebar-color-active, var(--navigation-color-active, var(--bar-color-active)));
+            background: var(--navsidebar-bg, var(--sidebar-bg, var(--bar-bg)));
+            box-shadow: var(--navsidebar-shadow);
+            border-right: var(--navsidebar-border-right, var(--bar-edge));
+
+            .mx-scrollcontainer-wrapper {
+                display: flex;
+                flex-direction: column;
+                padding: var(--spacing-small) 0;
+            }
+
+            .mx-navigationtree .navbar-inner > ul > li > a {
+                padding: var(--spacing-medium);
+
+                .glyphicon,
+                .mx-icon-lined,
+                .mx-icon-filled {
+                    margin-right: var(--spacing-small);
+                }
+            }
+
+            .toggle-btn {
+                margin-right: var(--spacing-small);
+                border-color: transparent;
+                border-radius: 0;
+                background: transparent;
+                padding: var(--spacing-medium);
+            }
+        }
+
+        // App logo (AppInfo snippet), in the sidebar and the top bar: --brand-logo-height sets its height, the width
+        // follows the logo's own proportions, so a wide logo is not squeezed. The collapsed sidebar rail gives it the
+        // fixed --brand-logo-width box instead, which centres it in the rail.
+        .sidebar-brand-logo img {
+            width: auto;
+            max-width: 100%;
+            height: var(--brand-logo-height);
+            object-fit: contain;
+        }
+
+        // Topbar
+        .region-topbar {
+            @include atlas-legacy-bar-role(primary);
+            // App name and keyboard focus ring follow the region's text colour (see .region-sidebar)
+            --bar-name-color: var(
+                --navbar-brand-name,
+                var(--navtopbar-color, var(--topbar-color, var(--navigation-color, var(--bar-title-color))))
+            );
+            --focus-outline: 2px solid
+                var(
+                    --navtopbar-color-active,
+                    var(--topbar-color, var(--navigation-color-active, var(--bar-color-active)))
+                );
+            color: var(--topbar-color, var(--bar-color));
+            position: relative;
+            align-content: center;
+            z-index: 60; // Show dropshadow
+            min-height: var(--topbar-minimalheight);
+            background: var(--navtopbar-bg, var(--topbar-bg, var(--bar-bg)));
+            border-bottom: var(--navtopbar-border-bottom, var(--bar-edge));
+
+            // allow secondary color for different type of navbar
+            &.topbar-secondary {
+                // the fallback needs its own var(); `var(--a, --b)` falls back to the literal text "--b"
+                background: var(--navtopbar-bg-secondary, var(--navtopbar-bg, var(--topbar-bg, var(--bar-bg))));
+            }
+
+            // Topbar Content
+            .topbar-content {
+                display: flex;
+                align-items: center;
+                min-height: var(--topbar-minimalheight);
+            }
+
+            // Toggle btn
+            .toggle-btn {
+                padding: 0;
+                border-color: transparent;
+                border-radius: 0;
+                background: transparent;
+            }
+
+            // App name (AppInfo snippet) anywhere in a top bar, also in app layouts without a .navbar-brand
+            // wrapper: it follows the bar it sits in
+            .sidebar-brand-name {
+                &,
+                .mx-text,
+                h1,
+                h2,
+                h3,
+                h4,
+                h5,
+                h6 {
+                    color: var(--bar-name-color);
+                }
+            }
+
+            // For your company, product, or project name
+            .navbar-brand {
+                display: inline-block;
+                float: none; // reset bootstrap
+                height: auto;
+                padding: 0;
+                line-height: inherit;
+                font-size: 16px;
+                margin-right: var(--spacing-small);
+                // App name (AppInfo snippet): the name follows the bar it sits in, whatever widget renders it
+                color: var(--bar-name-color);
+
+                h1,
+                h2,
+                h3,
+                h4,
+                h5,
+                h6,
+                .mx-text,
+                .sidebar-brand-name {
+                    color: inherit;
+                }
+
+                img {
+                    display: inline-block;
+                    margin-right: var(--spacing-small);
+                    // width and height: Atlas Core sizes the logo (it reads the Sass $brand-logo setting)
+                }
+
+                a {
+                    color: var(--bar-name-color);
+                    font-size: var(--navtopbar-font-size);
+
+                    &:hover,
+                    &:focus {
+                        text-decoration: none;
+                    }
+                }
+            }
+
+            .mx-navbar {
+                vertical-align: middle;
+                background: transparent;
+                justify-content: center;
+                align-items: center;
+
+                & > .mx-navbar-item {
+                    & > a {
+                        margin-top: 5px;
+                        padding: 0 20px;
+                    }
+                }
+            }
+        }
+    }
+}

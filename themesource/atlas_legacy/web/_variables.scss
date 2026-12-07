@@ -608,3 +608,7 @@ $listview-padding-top: 16px !default;
 $listview-padding-right: 16px !default;
 $listview-padding-bottom: 16px !default;
 $listview-padding-left: 16px !default;
+
+// Atlas Legacy's own breakpoints for its layouts, the values of Atlas Core 4.x _breakpoints.scss
+$atlas-legacy-screen-md: 768px;
+$atlas-legacy-screen-sm-max: $atlas-legacy-screen-md - 1;
