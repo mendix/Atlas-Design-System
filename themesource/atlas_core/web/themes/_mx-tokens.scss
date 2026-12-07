@@ -1,7 +1,7 @@
 // Semantic tokens (--mx-*)
 //
-// The neutral token layer that Atlas Core styles on (atlas-plan-tokens.md, WC-3704). Only the tokens that the
-// areas already moved onto it need are defined here; each area adds its own.
+// The neutral token layer that Atlas Core and Atlas Web Content style on (atlas-plan-tokens.md, WC-3704). Only
+// the tokens that the areas and modules already moved onto it need are defined here; each adds its own.
 //
 // NOT FINAL: the names wait for the review with the widget teams. Every token is defined in this file only and
 // its default reads a 4.x variable, so a rename touches this file, Atlas Legacy's _mx-tokens.scss and the places
@@ -20,13 +20,33 @@
         --mx-color-text-muted: var(--font-color-detail);
         --mx-color-text-subtle: var(--form-input-placeholder-color);
         --mx-color-border: var(--border-color-default);
+        --mx-color-background: var(--bg-color);
+        --mx-color-text-inverse: var(--font-color-contrast);
+        --mx-color-link: var(--link-color);
+        --mx-color-neutral-300: var(--gray-300);
 
-        // Border width and spacing
+        // Color roles: fill, text on the fill, tinted background and text on it (Atlas Web Content)
+        @each $role in primary, success, warning, danger {
+            --mx-color-#{$role}: var(--brand-#{$role});
+            --mx-color-#{$role}-subtle: var(--brand-#{$role}-50);
+            --mx-color-on-#{$role}-subtle: var(--brand-#{$role}-700);
+        }
+        --mx-color-on-primary: var(--font-color-contrast);
+        --mx-color-primary-100: var(--brand-primary-100);
+
+        // Border width and radius, spacing
         --mx-border-width-default: var(--border-width-default);
+        --mx-radius-default: var(--border-radius-default);
         --mx-space-2xs: var(--spacing-smallest);
         --mx-space-xs: var(--spacing-smaller);
         --mx-space-sm: var(--spacing-small);
         --mx-space-md: var(--spacing-medium);
+        --mx-space-lg: var(--spacing-large);
+
+        // Typography
+        --mx-font-size-md: var(--font-size-default);
+        --mx-font-size-h1: var(--font-size-h1);
+        --mx-font-size-h3: var(--font-size-h3);
 
         // App shell: the bars around the content (layouts). Each layout has one primary bar and at most one
         // secondary bar; the layouts decide which region plays which role. Atlas Core draws both bars light
