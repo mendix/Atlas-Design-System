@@ -1,7 +1,7 @@
 //== Card components
 //-------------------------------------------------------------------------------------------------------------------//
 .card-body {
-    padding: var(--spacing-medium);
+    padding: var(--spacing-large);
 }
 
 .card-overlay {
@@ -21,7 +21,7 @@
     width: 100%;
     height: auto;
 }
-.card-image > img{
+.card-image > img {
     width: 100%;
     height: auto;
 }
