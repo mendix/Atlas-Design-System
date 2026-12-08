@@ -29,8 +29,10 @@ Reviewers see styles and model in one diff, in the app that runs them.
 | 5.0.0 release   | One copy of `themesource/{atlas_core,atlas_web_content,atlas_legacy}` to `mendix/atlas` |
 | After 5.0.0     | `mendix/atlas` again, as today                                                          |
 
-The `mendix/atlas` pull requests (#378 to #384) stay open as they are. They are not closed and not updated from here.
-The tooling below stays there.
+In `mendix/atlas`, the pull requests whose content is fully here are closed, with their branches kept: #378, #381,
+#382, #383, #384. Two stay open because they hold the tooling below: #379 (Atlas Legacy build package and Sass
+validation) and #380 (e2e legacy mode). #379 still carries its copy of `atlas_legacy`, because that tooling reads it;
+the copy here is the source.
 
 ## Layout of this folder
 
@@ -55,15 +57,15 @@ sources, and no native file changed on `atlas/themis`.
 
 Each branch is cut from the one above it. Each PR shows only its own story.
 
-| Jira    | Story                                        | Branch here                                 | Base                                      | `mendix/atlas` PR                                |
-| ------- | -------------------------------------------- | ------------------------------------------- | ----------------------------------------- | ------------------------------------------------ |
-| WC-3573 | Plan: Atlas Legacy decisions                 | `docs/WC-3573_atlas-legacy-decisions`       | `epic/WC-3701_atlas-5`                    | [#378](https://github.com/mendix/atlas/pull/378) |
-| WC-3702 | Atlas Legacy skeleton and copy, model module | `feat/WC-3702_atlas-legacy-skeleton`        | `docs/WC-3573_atlas-legacy-decisions`     | [#379](https://github.com/mendix/atlas/pull/379) |
-| WC-3703 | e2e legacy mode                              | none: tooling only, stays in `mendix/atlas` | -                                         | [#380](https://github.com/mendix/atlas/pull/380) |
-| WC-3704 | Plan: semantic tokens                        | `docs/WC-3704_semantic-tokens`              | `feat/WC-3702_atlas-legacy-skeleton`      | [#381](https://github.com/mendix/atlas/pull/381) |
-| WC-3705 | Plan: classify design properties             | `docs/WC-3705_classify-design-properties`   | `docs/WC-3704_semantic-tokens`            | [#382](https://github.com/mendix/atlas/pull/382) |
-| WC-3706 | Atlas Core neutral layouts                   | `feat/WC-3706_atlas-core-neutral-layouts`   | `docs/WC-3705_classify-design-properties` | [#383](https://github.com/mendix/atlas/pull/383) |
-| WC-3707 | Atlas Web Content on tokens                  | `feat/WC-3707_atlas-web-content-tokens`     | `feat/WC-3706_atlas-core-neutral-layouts` | [#384](https://github.com/mendix/atlas/pull/384) |
+| Jira    | Story                                        | Branch here                                 | Base                                      | `mendix/atlas` PR                                       |
+| ------- | -------------------------------------------- | ------------------------------------------- | ----------------------------------------- | ------------------------------------------------------- |
+| WC-3573 | Plan: Atlas Legacy decisions                 | `docs/WC-3573_atlas-legacy-decisions`       | `epic/WC-3701_atlas-5`                    | [#378](https://github.com/mendix/atlas/pull/378) closed |
+| WC-3702 | Atlas Legacy skeleton and copy, model module | `feat/WC-3702_atlas-legacy-skeleton`        | `docs/WC-3573_atlas-legacy-decisions`     | [#379](https://github.com/mendix/atlas/pull/379) open   |
+| WC-3703 | e2e legacy mode                              | none: tooling only, stays in `mendix/atlas` | -                                         | [#380](https://github.com/mendix/atlas/pull/380) open   |
+| WC-3704 | Plan: semantic tokens                        | `docs/WC-3704_semantic-tokens`              | `feat/WC-3702_atlas-legacy-skeleton`      | [#381](https://github.com/mendix/atlas/pull/381) closed |
+| WC-3705 | Plan: classify design properties             | `docs/WC-3705_classify-design-properties`   | `docs/WC-3704_semantic-tokens`            | [#382](https://github.com/mendix/atlas/pull/382) closed |
+| WC-3706 | Atlas Core neutral layouts                   | `feat/WC-3706_atlas-core-neutral-layouts`   | `docs/WC-3705_classify-design-properties` | [#383](https://github.com/mendix/atlas/pull/383) closed |
+| WC-3707 | Atlas Web Content on tokens                  | `feat/WC-3707_atlas-web-content-tokens`     | `feat/WC-3706_atlas-core-neutral-layouts` | [#384](https://github.com/mendix/atlas/pull/384) closed |
 
 How the commits were moved:
 
@@ -82,12 +84,16 @@ How the commits were moved:
 | Path                                             | What                                                                  |
 | ------------------------------------------------ | --------------------------------------------------------------------- |
 | `packages/atlas-legacy`                          | Build package of Atlas Legacy (package.json, build script, CHANGELOG) |
-| `packages/atlas-core`, `atlas-web-content`       | CHANGELOG and README entries of the stories                           |
+| `packages/atlas-core`, `atlas-web-content`       | CHANGELOG and README entries of the stories (see below)               |
 | `.github/workflows/Build.yml`                    | Sass validation matrix, includes Atlas Legacy                         |
 | `.github/workflows/AtlasE2ENightly.yml`          | Nightly e2e, with the `playwright-legacy` job                         |
 | `packages/atlas/scripts/build.js`                | Sass validation of Atlas Legacy                                       |
 | `packages/atlas/scripts/e2e.playwright.js`       | e2e full and legacy mode                                              |
 | `packages/atlas/scripts/legacy/Atlas_Legacy.mpk` | Empty model-only module the e2e legacy mode imports                   |
+
+The CHANGELOG and README entries of WC-3706 and WC-3707 (`packages/atlas-core`, `atlas-legacy`, `atlas-web-content`) are
+on the `mendix/atlas` branches `feat/WC-3706_atlas-core-neutral-layouts` and `feat/WC-3707_atlas-web-content-tokens`.
+Their PRs are closed, the branches are kept. The 5.0.0 copy to `mendix/atlas` takes them from there.
 
 The `mendix/atlas` e2e suite downloads `main` of this repository. Its legacy mode imports `Atlas_Legacy.mpk`, which fails
 once the app has the module (`mx module-import` refuses a module name that exists), and its full mode would run with the
