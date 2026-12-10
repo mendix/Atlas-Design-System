@@ -1,0 +1,43 @@
+//
+// Component tokens of Atlas Web Content
+//
+// Atlas Web Content owns the styling its building blocks, page templates and snippets need (decision 12 of
+// atlas-plan-legacy.md). It styles on Atlas Core's semantic tokens (--mx-*) and on the component tokens below,
+// and reads no Sass of another module.
+//
+// The component tokens keep their 4.x names, so a theme that sets them keeps working. Their defaults sit in
+// :where(:root), which has no specificity: any :root rule wins, whatever the module order. As long as Atlas
+// Core 4.x defines these names, its values apply.
+//
+// NOT FINAL: the --mx-* names wait for the review of atlas-plan-tokens.md (WC-3704).
+//
+:where(:root) {
+    // Alerts. There is no info role: alert-info takes the primary colors, as it did in 4.x.
+    @each $role in primary, success, warning, danger {
+        --alert-#{$role}-bg: var(--mx-color-#{$role}-subtle);
+        --alert-#{$role}-color: var(--mx-color-on-#{$role}-subtle);
+        --alert-#{$role}-border-color: var(--mx-color-#{$role});
+    }
+
+    // Hero header
+    --header-min-height: 240px;
+    --header-bg-color: var(--mx-color-primary);
+    --header-bgimage-filter: brightness(60%);
+    --header-text-color: var(--mx-color-on-primary);
+
+    // Wizard
+    --wizard-step-height: 48px;
+    --wizard-step-number-size: 64px;
+    --wizard-step-number-font-size: var(--mx-font-size-h3);
+    --wizard-default-bg: var(--mx-color-surface);
+    --wizard-default-step-color: var(--mx-color-text);
+    --wizard-default-border-color: var(--mx-color-border);
+    --wizard-active-bg: var(--mx-color-primary-subtle);
+    --wizard-active-color: var(--mx-color-on-primary-subtle);
+    --wizard-active-step-color: var(--mx-color-on-primary-subtle);
+    --wizard-active-border-color: var(--mx-color-on-primary-subtle);
+    --wizard-visited-bg: var(--mx-color-success-subtle);
+    --wizard-visited-color: var(--mx-color-on-success-subtle);
+    --wizard-visited-step-color: var(--mx-color-on-success-subtle);
+    --wizard-visited-border-color: var(--mx-color-on-success-subtle);
+}
