@@ -1,13 +1,13 @@
 # Atlas plan: Atlas Legacy module
 
 Part of [Moving Atlas Core fully to CSS variables](atlas-plans.md). Status: **revision proposed, waiting for sign-off**.
-Written 2026-11-24, after the WC-3573 spike and a design review of its outcome. Revised 2026-12-10, after a review
+Written 24-11-2026, after the WC-3573 spike and a design review of its outcome. Revised 10-12-2026, after a review
 discussion of the stack.
 
-## Read this first: the revision of 2026-12-10
+## Read this first: the revision of 10-12-2026
 
-The review discussion of 2026-12-10 kept the goal of this plan and changed when and how we get there. This section
-says what changed and lists what has to be settled. The decisions further down are the version of 2026-11-24; the rows
+The review discussion of 10-12-2026 kept the goal of this plan and changed when and how we get there. This section
+says what changed and lists what has to be settled. The decisions further down are the version of 24-11-2026; the rows
 that change carry a pointer to the item below that changes them. After sign-off, the decision table is rewritten and the
 child stories (#41 to #45) are updated.
 
@@ -35,7 +35,7 @@ Atlas Core 5 is thin. Atlas Legacy brings back the Atlas 4 look on top of it. We
 | Atlas Web Content building blocks on `--mx-*`                                            | Atlas Web Content (WC-3707)            | Atlas Web Content (no change)           |
 | `Atlas_Legacy` in this app                                                               | Marketplace module, before Core        | UI resources module, after Core (S5)    |
 
-### What changes against the version of 2026-11-24
+### What changes against the version of 24-11-2026
 
 | Was                                                                 | Becomes                                                        | Decision |
 | ------------------------------------------------------------------- | -------------------------------------------------------------- | -------- |
@@ -152,7 +152,7 @@ Follows from the decisions:
 
 ## Findings from the WC-3573 spike that still hold
 
-Tested on 2026-11-10 in a Mendix 11.12.2 project with Atlas Core 4.6.0, Playwright at 1366×768 and 375×812.
+Tested on 10-11-2026 in a Mendix 11.12.2 project with Atlas Core 4.6.0, Playwright at 1366×768 and 375×812.
 
 -   **The layouts need little from the legacy files.** With `$exclude-bootstrap` and `$exclude-mxui` set to `true`, the regions of all three layout types measured the same as with both files on, as long as these rules exist (in the spike a separate module supplied them; in Atlas Core 5 they belong in core): `box-sizing: border-box`, `html`/`body`/`#content`/`#root` at full height without margin, `.mx-page` at full width and height, `img { vertical-align: middle }`, and a list reset for `.mx-navbar ul.nav` and `.mx-navigationtree ul`. The compiled theme went from 734 KB to 493 KB.
 -   **The scroll container structure is CSS in Atlas Core, not in the client.** The React client renders the layout regions but ships no CSS for them (`core/widgets/_scroll-container-react.scss`). Without it the regions do not lay out at all. It is mandatory for Atlas Core 5.
