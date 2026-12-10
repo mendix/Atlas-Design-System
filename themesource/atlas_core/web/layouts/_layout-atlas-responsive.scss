@@ -3,17 +3,19 @@
 
    Extra styling for responsive layouts
 ========================================================================== */
+// Structure and a neutral look on the semantic tokens; the Atlas 4 look is in Atlas Legacy (see _layout-atlas.scss
+// for the :where() wrapping).
 @mixin layout-atlas-responsive() {
     :root {
         --closed-sidebar-width: 0px;
     }
 
-    .layout-atlas {
+    :where(.layout-atlas) {
         .mx-scrollcontainer {
             // Direct child: the outer (topbar) scroll container is never "open"
             &:not(.mx-scrollcontainer-open) > .region-sidebar {
                 .mx-scrollcontainer-wrapper {
-                    transition: padding var(--navsidebar-animation-duration) var(--navsidebar-animation-function);
+                    transition: padding var(--mx-shell-sidebar-duration) var(--mx-shell-sidebar-easing);
                     --navsidebar-sub-bg-header: transparent;
                     --navigation-sub-bg: transparent;
                 }
@@ -23,20 +25,17 @@
                     .mx-scrollcontainer-wrapper {
                         padding-left: var(--navsidebar-spacing);
                         padding-right: var(--navsidebar-spacing);
-                        transition: padding var(--navsidebar-animation-duration) var(--navsidebar-animation-function);
+                        transition: padding var(--mx-shell-sidebar-duration) var(--mx-shell-sidebar-easing);
                     }
                 }
             }
         }
     }
 
-    .layout-atlas-responsive,
-    .layout-atlas-responsive-default,
-    .layout-atlas-responsive-sidebar,
-    .layout-atlas-responsive-topbar {
+    :where(.layout-atlas-responsive, .layout-atlas-responsive-default, .layout-atlas-responsive-sidebar, .layout-atlas-responsive-topbar) {
         &:not(.layout-atlas-responsive-topbar) {
             // hidden when closed for topbar layout
-            --closed-sidebar-width: var(--navsidebar-width-closed);
+            --closed-sidebar-width: var(--mx-shell-sidebar-width-collapsed);
         }
         @media (min-width: $screen-md) {
             .mx-scrollcontainer-shrink:not(.mx-scrollcontainer-open) > .region-sidebar,
@@ -46,7 +45,7 @@
                 // icons and carets keep their state colours
                 .mx-scrollcontainer-wrapper .mx-navigationtree .navbar-inner > ul > li > a {
                     color: transparent;
-                    transition: color var(--navsidebar-animation-duration) var(--navsidebar-animation-function);
+                    transition: color var(--mx-shell-sidebar-duration) var(--mx-shell-sidebar-easing);
                 }
                 @if (not $use-modern-client) {
                     width: var(--closed-sidebar-width) !important;
@@ -61,12 +60,12 @@
                     &.mx-navigationtree-has-items:hover > ul {
                         position: absolute;
                         z-index: 100;
-                        top: var(--topbar-minimalheight);
+                        top: var(--mx-shell-topbar-height);
                         bottom: 0;
                         left: var(--closed-sidebar-width);
                         display: block;
                         min-width: auto;
-                        padding: var(--spacing-small) 0;
+                        padding: var(--mx-space-sm) 0;
 
                         & > li.mx-navigationtree-has-items:focus-within > ul,
                         & > li.mx-navigationtree-has-items:hover > ul {
@@ -107,7 +106,7 @@
                             display: block;
                             overflow-y: auto;
                             min-width: auto;
-                            padding: var(--spacing-small) 0;
+                            padding: var(--mx-space-sm) 0;
                         }
                     }
 
@@ -131,8 +130,8 @@
                     &:has(.glyphicon, .mx-icon-lined, .mx-icon-filled, img) {
                         flex-direction: column;
                         justify-content: center;
-                        padding-left: var(--spacing-smaller);
-                        padding-right: var(--spacing-smaller);
+                        padding-left: var(--mx-space-xs);
+                        padding-right: var(--mx-space-xs);
                         text-align: center;
                         white-space: normal;
                         overflow-wrap: anywhere;
@@ -141,12 +140,12 @@
                     .mx-icon-lined,
                     .mx-icon-filled {
                         flex: 0 0 auto;
-                        margin: 0 0 var(--spacing-smallest);
+                        margin: 0 0 var(--mx-space-2xs);
                     }
                     img {
                         width: auto;
                         padding: 0;
-                        margin: 0 0 var(--spacing-smallest);
+                        margin: 0 0 var(--mx-space-2xs);
                     }
                 }
             }
@@ -202,14 +201,13 @@
             .mx-scrollcontainer-wrapper {
                 .toggle-btn-wrapper {
                     display: flex;
-                    padding: var(--spacing-small);
+                    padding: var(--mx-space-sm);
                     align-items: center;
-                    min-height: calc(var(--topbar-minimalheight) + 4px);
-                    background: var(--navsidebar-sub-bg, transparent);
+                    min-height: calc(var(--mx-shell-topbar-height) + 4px);
                 }
 
                 .toggle-btn {
-                    padding: var(--spacing-medium);
+                    padding: var(--mx-space-md);
 
                     img {
                         width: 24px;
@@ -218,39 +216,33 @@
                 }
 
                 .toggle-text {
-                    color: #fff;
-                    font-weight: bold;
+                    color: var(--bar-title-color);
                 }
 
                 .mx-navigationtree .navbar-inner > ul > li {
                     & > a {
                         height: var(--navsidebar-icon-height);
-                        padding: var(--spacing-small) 0;
+                        padding: var(--mx-space-sm) 0;
                         // labels fade out when the sidebar collapses (transition lives in the collapsed state, so
                         // hover stays instant here); icons carry their own state colours and never fade
                         transition: none;
                         .glyphicon,
                         .mx-icon-lined,
                         .mx-icon-filled {
-                            color: var(--navsidebar-color, var(--navigation-color, var(--bar-color)));
+                            color: var(--bar-color);
                         }
                         &:hover .glyphicon,
                         &:hover .mx-icon-lined,
                         &:hover .mx-icon-filled {
-                            color: var(--navsidebar-color-hover, var(--navigation-color-hover, var(--bar-color-hover)));
+                            color: var(--bar-color-hover);
                         }
                         &.active .glyphicon,
                         &.active .mx-icon-lined,
                         &.active .mx-icon-filled {
-                            color: var(
-                                --navsidebar-color-active,
-                                var(--navigation-color-active, var(--bar-color-active))
-                            );
+                            color: var(--bar-color-active);
                         }
-                        //margin: var(--spacing-smaller) 0 0 0;
                         white-space: nowrap;
                         overflow: hidden;
-                        border-radius: var(--navsidebar-border-radius);
                         // Glyph icon
                         .glyphicon,
                         .mx-icon-lined,
@@ -261,23 +253,17 @@
                             justify-content: center;
                             flex-basis: var(--navsidebar-icon-width);
                             height: var(--navsidebar-icon-height);
-                            padding: var(--spacing-small) var(--spacing-medium);
-                            border-radius: var(--navsidebar-border-radius);
-                            transition: flex-basis var(--navsidebar-animation-duration)
-                                var(--navsidebar-animation-function);
+                            padding: var(--mx-space-sm) var(--mx-space-md);
+                            transition: flex-basis var(--mx-shell-sidebar-duration) var(--mx-shell-sidebar-easing);
                         }
                         img {
                             width: var(--navsidebar-icon-width);
-                            padding: var(--spacing-small) var(--spacing-medium);
+                            padding: var(--mx-space-sm) var(--mx-space-md);
                         }
                         // No icon: keep the label in the same column as the other items
                         &:not(:has(.glyphicon, .mx-icon-lined, .mx-icon-filled, img)) {
                             padding-left: var(--navsidebar-label-indent);
                         }
-                    }
-                    &.mx-navigationtree-has-items:not(.mx-navigationtree-collapsed) > a {
-                        border-radius: var(--navsidebar-border-radius) var(--navigation-border-radius) 0 0;
-                        background-color: var(--navsidebar-sub-bg-header, transparent);
                     }
                 }
             }
@@ -287,51 +273,46 @@
     // Bar roles: Atlas_SideBar has the sidebar as its primary bar, with the top bar inside it as the secondary
     // one. Atlas_Default and Atlas_TopBar have the top bar as their primary bar; in Atlas_Default the sidebar
     // below it is the secondary one. (Atlas_TopBar's sidebar is the mobile menu, which keeps the primary role.)
-    .layout-atlas.layout-atlas-responsive-sidebar .region-topbar,
-    .layout-atlas.layout-atlas-responsive-default .region-sidebar {
+    :where(.layout-atlas.layout-atlas-responsive-sidebar) .region-topbar,
+    :where(.layout-atlas.layout-atlas-responsive-default) .region-sidebar {
         @include bar-role(secondary);
     }
 
-    // Language selector snippet: its text takes the bar's text colour in a bar (a theme's --topbar-color pins it in
-    // the top bar), the page text elsewhere. Its "Contrast" colour sits on the wrapper, so this rule on the combobox
-    // wins over it. (Not currentColor: in a custom property that resolves at the inner input, which is dark.)
-    .language-selector .widget-combobox {
-        --cb-text-color: var(--bar-color, var(--font-color-default));
-    }
-    .region-topbar .language-selector .widget-combobox {
-        --cb-text-color: var(--topbar-color, var(--bar-color, var(--font-color-default)));
+    // Language selector snippet: its text takes the bar's text colour in a bar, the page text elsewhere. Its
+    // "Contrast" colour sits on the wrapper, so this rule on the combobox wins over it. (Not currentColor: in a
+    // custom property that resolves at the inner input, which is dark.)
+    :where(.language-selector) .widget-combobox {
+        --cb-text-color: var(--bar-color, var(--mx-color-text));
     }
 
-    .layout-atlas-responsive,
-    .layout-atlas-responsive-default,
-    .layout-atlas-responsive-sidebar {
+    :where(.layout-atlas-responsive, .layout-atlas-responsive-default, .layout-atlas-responsive-sidebar) {
         // Topbar
         .region-topbar {
-            padding: 0 var(--spacing-small);
-            color: var(--topbar-color, var(--bar-color));
+            padding: 0 var(--mx-space-sm);
+            color: var(--bar-color);
 
             .toggle-btn {
                 padding: 0;
-                color: var(--topbar-color, var(--bar-color));
+                color: var(--bar-color);
                 border-color: transparent;
                 border-radius: 0;
                 background: transparent;
                 display: flex;
             }
-
-            .mx-icon-filled,
-            .mx-icon-lined {
-                font-size: 18px;
-            }
         }
     }
 
     // Topbar variant
-    .layout-atlas-responsive-topbar {
+    :where(.layout-atlas-responsive-topbar) {
+        // The sidebar is the mobile menu, zero wide when closed: no edge, or it shows as a line beside the content
+        .region-sidebar {
+            --bar-edge: none;
+        }
+
         .region-topbar {
-            padding: 0 var(--spacing-medium);
+            padding: 0 var(--mx-space-md);
             @media (max-width: $screen-sm-max) {
-                padding: 0 var(--spacing-small);
+                padding: 0 var(--mx-space-sm);
             }
             .topbar-wrapper {
                 display: grid;
@@ -359,8 +340,8 @@
                 &.mx-scrollcontainer-open > .region-sidebar {
                     & > .mx-scrollcontainer-wrapper {
                         position: relative;
-                        background: var(--sidebar-bg, var(--bar-bg));
-                        width: var(--navsidebar-width-open);
+                        background: var(--bar-bg);
+                        width: var(--mx-shell-sidebar-width);
                         z-index: 100;
                     }
                 }
@@ -379,10 +360,10 @@
         }
     }
 
-    .layout-atlas-responsive-sidebar {
+    :where(.layout-atlas-responsive-sidebar) {
         .sidebar-wrapper {
-            padding: var(--spacing-medium) 0 var(--spacing-medium) 0;
-            transition: padding var(--navsidebar-animation-duration) var(--navsidebar-animation-function);
+            padding: var(--mx-space-md) 0 var(--mx-space-md) 0;
+            transition: padding var(--mx-shell-sidebar-duration) var(--mx-shell-sidebar-easing);
         }
 
         .mx-scrollcontainer-shrink,
@@ -391,18 +372,18 @@
             .toggle-btn-sidebar {
                 width: var(--navsidebar-toggle-size);
                 height: var(--navsidebar-toggle-size);
-                border: 1px solid var(--border-color-default);
+                border: var(--mx-border-width-default) solid var(--mx-color-border);
                 opacity: 0;
                 padding: 0;
                 overflow: hidden;
                 position: absolute;
-                background: var(--color-base);
+                background: var(--mx-color-surface);
                 border-radius: 100%;
-                // animate only the movement with the sidebar; hover colour, scale and shadow react instantly
-                transition: left var(--navsidebar-animation-duration) var(--navsidebar-animation-function),
-                    rotate var(--navsidebar-animation-duration) var(--navsidebar-animation-function),
-                    opacity var(--navsidebar-animation-duration) var(--navsidebar-animation-function);
-                color: var(--font-color-header);
+                // animate only the movement with the sidebar; the hover colour reacts instantly
+                transition: left var(--mx-shell-sidebar-duration) var(--mx-shell-sidebar-easing),
+                    rotate var(--mx-shell-sidebar-duration) var(--mx-shell-sidebar-easing),
+                    opacity var(--mx-shell-sidebar-duration) var(--mx-shell-sidebar-easing);
+                color: var(--mx-color-text-heading);
                 top: 26px;
                 left: calc(var(--closed-sidebar-width) - var(--navsidebar-toggle-size) / 2);
                 .mx-icon-filled,
@@ -418,25 +399,22 @@
                 .toggle-btn-sidebar {
                     opacity: 1;
                     &:hover {
-                        background-color: var(--brand-primary);
-                        color: var(--font-color-contrast);
-                        transform: scale(1.1);
-                        box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.3);
+                        background-color: var(--mx-color-surface-subtle);
                     }
                 }
             }
 
             &.mx-scrollcontainer-open {
                 .toggle-btn-sidebar {
-                    left: calc(var(--sidebar-size, var(--navsidebar-width-open)) - var(--navsidebar-toggle-size) / 2);
+                    left: calc(var(--sidebar-size, var(--mx-shell-sidebar-width)) - var(--navsidebar-toggle-size) / 2);
                     rotate: 180deg;
                 }
                 .sidebar-brand-logo {
                     flex-shrink: 0; // a wide logo keeps its proportions, the name gives way and ends in an ellipsis
-                    padding: 0 var(--spacing-small);
-                    transition: padding var(--navsidebar-animation-duration) var(--navsidebar-animation-function);
+                    padding: 0 var(--mx-space-sm);
+                    transition: padding var(--mx-shell-sidebar-duration) var(--mx-shell-sidebar-easing);
                     img {
-                        max-width: calc(var(--navsidebar-width-open) - 2 * var(--spacing-small));
+                        max-width: calc(var(--mx-shell-sidebar-width) - 2 * var(--mx-space-sm));
                     }
                 }
                 // Header row stays on one line: a wide logo would otherwise push the name onto a row of its own
@@ -459,11 +437,11 @@
                     opacity: 1;
                     // room left of the name: sidebar minus the icon column and the sidebar padding
                     max-width: calc(
-                        var(--navsidebar-width-open) - var(--navsidebar-width-closed) - 2 * var(--navsidebar-spacing)
+                        var(--mx-shell-sidebar-width) - var(--mx-shell-sidebar-width-collapsed) - 2 *
+                            var(--navsidebar-spacing)
                     );
                     // opening: width is back at once, the text fades in with the sidebar
-                    transition: opacity var(--navsidebar-animation-duration) var(--navsidebar-animation-function),
-                        max-width 0s;
+                    transition: opacity var(--mx-shell-sidebar-duration) var(--mx-shell-sidebar-easing), max-width 0s;
                     // long names end in an ellipsis instead of pushing the header apart
                     .mx-dataview-content,
                     .mx-text {
@@ -479,11 +457,11 @@
             }
             &:not(.mx-scrollcontainer-open) {
                 .sidebar-brand-logo {
-                    padding: 0 calc((var(--closed-sidebar-width) - var(--brand-logo-width)) / 2);
-                    transition: padding var(--navsidebar-animation-duration) var(--navsidebar-animation-function);
+                    padding: 0 calc((var(--closed-sidebar-width) - var(--mx-shell-logo-width)) / 2);
+                    transition: padding var(--mx-shell-sidebar-duration) var(--mx-shell-sidebar-easing);
                     // the rail centres a fixed box: a wide logo shrinks into it rather than overflowing the rail
                     img {
-                        width: var(--brand-logo-width);
+                        width: var(--mx-shell-logo-width);
                         max-width: none; // the rail row is too narrow for 100% to hold the box
                     }
                 }
@@ -502,8 +480,8 @@
                     opacity: 0;
                     pointer-events: none;
                     // the width only goes once the fade is done (auto cannot be delayed, a pixel max-width can)
-                    transition: opacity var(--navsidebar-animation-duration) var(--navsidebar-animation-function),
-                        max-width 0s linear var(--navsidebar-animation-duration);
+                    transition: opacity var(--mx-shell-sidebar-duration) var(--mx-shell-sidebar-easing),
+                        max-width 0s linear var(--mx-shell-sidebar-duration);
                 }
             }
 
@@ -511,7 +489,7 @@
                 :not(&.mx-scrollcontainer-open) {
                     .toggle-btn-sidebar-mobile {
                         // shown only for mobile
-                        color: var(--brand-primary-800);
+                        color: var(--bar-color);
                         background: transparent;
                         border: 0;
                     }
@@ -521,10 +499,10 @@
 
         .widget-language-selector {
             .current-language-text {
-                color: var(--topbar-color, var(--bar-color));
+                color: var(--bar-color);
             }
             .language-arrow {
-                color: var(--topbar-color, var(--bar-color));
+                color: var(--bar-color);
                 .arrow-image {
                     filter: none;
                 }
@@ -533,7 +511,7 @@
     }
 
     // Fix Safari issue of sidebar disappearing
-    .profile-tablet {
+    :where(.profile-tablet) {
         .mx-scrollcontainer:not(.mx-scrollcontainer-open) > .region-sidebar {
             overflow-y: hidden;
 

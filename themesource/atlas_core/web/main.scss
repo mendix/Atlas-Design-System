@@ -13,6 +13,10 @@
     @include legacy-variables();
 }
 
+// Semantic tokens (--mx-*): names not final, see themes/_mx-tokens.scss
+@import "themes/mx-tokens";
+@include mx-tokens();
+
 // Font Family Import
 @if $font-family-import != false {
     @import url($font-family-import);
@@ -32,8 +36,7 @@
 @import "core/_legacy/mxui-core";
 @if not $exclude-mxui {
     @include mxui();
-} 
-@else {
+} @else {
     @include mxui-core();
 }
 

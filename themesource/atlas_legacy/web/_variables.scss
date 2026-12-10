@@ -1,0 +1,7 @@
+//
+// Atlas Legacy's own Sass variables. Atlas Legacy never reads Atlas Core's Sass variables (decision 5).
+//
+
+// Breakpoints, the values of Atlas Core 4.x _breakpoints.scss
+$atlas-legacy-screen-md: 768px;
+$atlas-legacy-screen-sm-max: $atlas-legacy-screen-md - 1;

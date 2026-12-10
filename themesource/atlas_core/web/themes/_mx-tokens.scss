@@ -1,0 +1,57 @@
+// Semantic tokens (--mx-*)
+//
+// The neutral token layer that Atlas Core styles on (atlas-plan-tokens.md, WC-3704). Only the tokens that the
+// areas already moved onto it need are defined here; each area adds its own.
+//
+// NOT FINAL: the names wait for the review with the widget teams. Every token is defined in this file only and
+// its default reads a 4.x variable, so a rename touches this file, Atlas Legacy's _mx-tokens.scss and the places
+// that read the token.
+//
+// The defaults sit in :where(:root), which has no specificity: any :root rule wins over them, whatever the module
+// order. Atlas Legacy maps the tokens onto the Atlas 4 values that way, and so can a theme or a design system.
+@mixin mx-tokens() {
+    :where(:root) {
+        // Color. Defaults: the 4.x variable each token maps to.
+        --mx-color-surface: var(--bg-color-secondary);
+        --mx-color-surface-subtle: var(--grid-bg-hover);
+        --mx-color-secondary: var(--brand-default);
+        --mx-color-text: var(--font-color-default);
+        --mx-color-text-heading: var(--font-color-header);
+        --mx-color-text-muted: var(--font-color-detail);
+        --mx-color-text-subtle: var(--form-input-placeholder-color);
+        --mx-color-border: var(--border-color-default);
+
+        // Border width and spacing
+        --mx-border-width-default: var(--border-width-default);
+        --mx-space-2xs: var(--spacing-smallest);
+        --mx-space-xs: var(--spacing-smaller);
+        --mx-space-sm: var(--spacing-small);
+        --mx-space-md: var(--spacing-medium);
+
+        // App shell: the bars around the content (layouts). Each layout has one primary bar and at most one
+        // secondary bar; the layouts decide which region plays which role. Atlas Core draws both bars light
+        // with a hairline, Atlas Legacy restores the dark primary bar of Atlas 4.
+        @each $role in primary, secondary {
+            --mx-shell-#{$role}-bg: var(--mx-color-surface);
+            --mx-shell-#{$role}-bg-hover: var(--mx-color-surface-subtle);
+            --mx-shell-#{$role}-bg-active: var(--mx-color-secondary);
+            --mx-shell-#{$role}-text: var(--mx-color-text-muted);
+            --mx-shell-#{$role}-text-hover: var(--mx-color-text);
+            --mx-shell-#{$role}-text-active: var(--mx-color-text);
+            --mx-shell-#{$role}-text-muted: var(--mx-color-text-subtle);
+            --mx-shell-#{$role}-title: var(--mx-color-text-heading);
+            --mx-shell-#{$role}-border: var(--mx-color-border);
+            --mx-shell-#{$role}-edge: var(--mx-border-width-default) solid var(--mx-color-border);
+        }
+
+        // App shell sizes. Defaults: the 4.x variables.
+        --mx-shell-sidebar-width: var(--navsidebar-width-open);
+        --mx-shell-sidebar-width-collapsed: var(--navsidebar-width-closed);
+        --mx-shell-sidebar-duration: var(--navsidebar-animation-duration);
+        --mx-shell-sidebar-easing: var(--navsidebar-animation-function);
+        --mx-shell-topbar-height: var(--topbar-minimalheight);
+        --mx-shell-topbar-height-phone: var(--m-header-height);
+        --mx-shell-logo-width: var(--brand-logo-width);
+        --mx-shell-logo-height: var(--brand-logo-height);
+    }
+}
