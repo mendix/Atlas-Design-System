@@ -34,18 +34,18 @@ The tooling below stays there.
 
 ## Layout of this folder
 
-| Path                          | What                                                                                    |
-| ----------------------------- | --------------------------------------------------------------------------------------- |
-| `docs/atlas-5/README.md`      | This file                                                                               |
-| `docs/atlas-5/atlas-plan*.md` | The plan files, moved from the root of `mendix/atlas` (`atlas/themis`)                  |
-| `themesource/atlas_core`      | Same path as in Studio Pro. `mendix/atlas` keeps it in `packages/atlas/src/themesource` |
-| `themesource/atlas_legacy`    | New, from WC-3702                                                                       |
+| Path                           | What                                                                                                                                                                                                                             |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `docs/atlas-5/README.md`       | This file                                                                                                                                                                                                                        |
+| `docs/atlas-5/atlas-plan-*.md` | The plans of the epic: `-legacy` (WC-3573), `-tokens` (WC-3704), `-classification` (WC-3705). The earlier plan of 13-10-2026 (`atlas-plans.md`, phases 1 to 7) is replaced by them and stays in `mendix/atlas` on `atlas/themis` |
+| `themesource/atlas_core`       | Same path as in Studio Pro. `mendix/atlas` keeps it in `packages/atlas/src/themesource`                                                                                                                                          |
+| `themesource/atlas_legacy`     | New, from WC-3702                                                                                                                                                                                                                |
 
 ## Baseline
 
 The epic branch `epic/WC-3701_atlas-5` starts from `main` (Atlas Core 4.6.0) and adds one baseline commit: the web
 styles of `atlas_core`, `atlas_web_content` and `atlas_nativemobile_content` as on `atlas/themis` (Atlas Core 4.7 work in
-progress, `d3c1b50`), and the plan files as they were before the epic. Every story diff is then against `atlas/themis`,
+progress, `d3c1b50`), and the plan files as they were before the epic (WC-3573 deletes the ones the epic replaces). Every story diff is then against `atlas/themis`,
 the same base the `mendix/atlas` PRs use.
 
 Native styles are not part of the baseline. This app keeps the compiled `.js` files, `mendix/atlas` keeps the `.ts`
