@@ -73,9 +73,8 @@ How the commits were moved:
 -   WC-3705 was written on the first #381 head (`8844597`). Here it sits on the reviewed one (`b9fc210`).
 -   Tooling files were left out (next section), so CHANGELOG and package README entries are only in the `mendix/atlas` PRs.
     WC-3706's last commit (`250aa1a`) only had such entries and is not here.
--   WC-3702 has two commits that exist only here: the `Atlas_Legacy` module in the model, and `$exclude-bootstrap` and
-    `$exclude-mxui` set to `true` in `theme/web/exclusion-variables.scss`. From then on this app runs as an Atlas 5 app
-    that keeps the Atlas 4 look: Atlas Core with its legacy parts excluded, plus Atlas Legacy.
+-   WC-3702 adds the `Atlas_Legacy` module to the model, a commit that exists only here. From then on this app runs as
+    an Atlas 5 app that keeps the Atlas 4 look: Atlas Core plus Atlas Legacy.
 
 ## What stays in mendix/atlas
 
@@ -90,23 +89,22 @@ How the commits were moved:
 | `packages/atlas/scripts/legacy/Atlas_Legacy.mpk` | Empty model-only module the e2e legacy mode imports                   |
 
 The `mendix/atlas` e2e suite downloads `main` of this repository. Its legacy mode imports `Atlas_Legacy.mpk`, which fails
-once the app has the module (`mx module-import` refuses a module name that exists), and its full mode would run with the
-exclusions above. So this stack does not go to `main` before the `mendix/atlas` e2e script is changed: drop the import
-step and the exclusion patch in legacy mode, and set the exclusions back to `false` in full mode. That change belongs
-to the 5.0.0 release work.
+once the app has the module (`mx module-import` refuses a module name that exists), and its full mode compares Atlas
+Core alone with the 4.6.0 baselines, which no longer holds once the Atlas 4 look is in Atlas Legacy. So this stack does
+not go to `main` before the `mendix/atlas` e2e script is changed: Core + Legacy against the 4.6.0 baselines, Core only
+against its own baselines, no import step and no exclusion patch (`atlas-plan-legacy.md`, S7).
 
 ## Module order
 
-Atlas Legacy must compile before Atlas Core in 4.x. Studio Pro generates `deployment/sass/main.scss` in this order:
+Studio Pro compiles each module's `main.scss` on its own (`@use` in `deployment/sass/main.scss`), in this order:
 non-UI Marketplace modules (alphabetical), UI resources modules (alphabetical, or the project's theme module order),
-other modules, the theme. A plain new module lands after Atlas Core, so Legacy's Bootstrap would override Atlas.
+other modules, the theme. So no module can read another module's Sass variables or mixins, and `@extend` does not
+reach across modules.
 
-On the WC-3702 branch the `Atlas_Legacy` module is marked as a Marketplace module (`FromAppStore`) and is not a UI
-resources module. It was created with `mxcli` (`CREATE MODULE`, which keeps MPR v2; `mx module-import` saves the app as
-MPR v1), then `FromAppStore` was set in the module unit. That puts it in the first group, before Atlas Core. Same trick
-as the e2e package. It is a stopgap: the 5.0.0 release has to decide the UI resources flag and the order
-(`atlas-plan-legacy.md`, open question 3). From WC-3706 on, Legacy's layout selectors win by specificity, so order
-matters less for those areas.
+`Atlas_Legacy` is a UI resources module, like `Atlas_Core`. The theme module order of this app is empty, so Atlas
+Legacy compiles right after Atlas Core and its rules win where specificity is equal. Up to the revision of 10-12-2026
+it was marked as a Marketplace module (`FromAppStore`) to compile before Atlas Core, because Atlas Core still had its
+Atlas 4 rules then. WC-3702 moves those to Atlas Legacy and drops that stopgap (`atlas-plan-legacy.md`, S5).
 
 ## Open question: build and publish from here
 
