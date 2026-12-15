@@ -8,7 +8,7 @@
 	In other words, works but doesn't look great.
 */
 
-@mixin mxui() {
+@mixin atlas-legacy-mxui() {
     /****
 		GENERIC PIECES
  ****/
@@ -2264,24 +2264,6 @@ Main class hierarchy:
     }
 
     /* Global Bootstrap changes */
-
-    /* Client defaults and helpers */
-    .mx-dataview-content,
-    .mx-tabcontainer-content,
-    .mx-grid-content {
-        -webkit-overflow-scrolling: touch;
-    }
-    html,
-    body,
-    #content,
-    #root {
-        height: 100%;
-    }
-    #content > .mx-page,
-    #root > .mx-page {
-        width: 100%;
-        min-height: 100%;
-    }
 
     .mx-left-aligned {
         text-align: left;

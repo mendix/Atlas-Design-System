@@ -5,7 +5,7 @@
  *     Project: bootstrap-rtl
  *   Copyright: Unlicensed Public Domain
  *******************************************************************************/
-@mixin bootstrap-rtl() {
+@mixin atlas-legacy-bootstrap-rtl() {
     [dir="rtl"] {
         .flip.text-left {
             text-align: right;
