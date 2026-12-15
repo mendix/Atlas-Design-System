@@ -23,8 +23,8 @@
             &.mx-scrollcontainer-open {
                 .region-sidebar {
                     .mx-scrollcontainer-wrapper {
-                        padding-left: var(--navsidebar-spacing);
-                        padding-right: var(--navsidebar-spacing);
+                        padding-left: var(--navsidebar-spacing, 0);
+                        padding-right: var(--navsidebar-spacing, 0);
                         transition: padding var(--mx-shell-sidebar-duration) var(--mx-shell-sidebar-easing);
                     }
                 }
@@ -102,7 +102,7 @@
                             z-index: 100;
                             top: 0;
                             bottom: 0;
-                            left: var(--navsidebar-icon-width);
+                            left: var(--navsidebar-icon-width, 40px);
                             display: block;
                             overflow-y: auto;
                             min-width: auto;
@@ -188,11 +188,11 @@
         .region-sidebar {
             scrollbar-color: transparent transparent;
             &:hover {
-                scrollbar-color: var(--navigation-scrollbar-color);
+                scrollbar-color: var(--navigation-scrollbar-color, color-mix(in srgb, #b8babf, #fff 40%) transparent);
             }
 
             .toggle-btn {
-                width: var(--navsidebar-icon-width);
+                width: var(--navsidebar-icon-width, 40px);
                 border-color: transparent;
                 border-radius: 0;
                 background: transparent;
@@ -221,7 +221,7 @@
 
                 .mx-navigationtree .navbar-inner > ul > li {
                     & > a {
-                        height: var(--navsidebar-icon-height);
+                        height: var(--navsidebar-icon-height, 40px);
                         padding: var(--mx-space-sm) 0;
                         // labels fade out when the sidebar collapses (transition lives in the collapsed state, so
                         // hover stays instant here); icons carry their own state colours and never fade
@@ -251,18 +251,18 @@
                             align-items: center;
                             flex-shrink: 0;
                             justify-content: center;
-                            flex-basis: var(--navsidebar-icon-width);
-                            height: var(--navsidebar-icon-height);
+                            flex-basis: var(--navsidebar-icon-width, 40px);
+                            height: var(--navsidebar-icon-height, 40px);
                             padding: var(--mx-space-sm) var(--mx-space-md);
                             transition: flex-basis var(--mx-shell-sidebar-duration) var(--mx-shell-sidebar-easing);
                         }
                         img {
-                            width: var(--navsidebar-icon-width);
+                            width: var(--navsidebar-icon-width, 40px);
                             padding: var(--mx-space-sm) var(--mx-space-md);
                         }
                         // No icon: keep the label in the same column as the other items
                         &:not(:has(.glyphicon, .mx-icon-lined, .mx-icon-filled, img)) {
-                            padding-left: var(--navsidebar-label-indent);
+                            padding-left: var(--navsidebar-label-indent, calc(52px + 8px));
                         }
                     }
                 }
@@ -370,8 +370,8 @@
         .mx-scrollcontainer-slide,
         .mx-scrollcontainer-push {
             .toggle-btn-sidebar {
-                width: var(--navsidebar-toggle-size);
-                height: var(--navsidebar-toggle-size);
+                width: var(--navsidebar-toggle-size, 32px);
+                height: var(--navsidebar-toggle-size, 32px);
                 border: var(--mx-border-width-default) solid var(--mx-color-border);
                 opacity: 0;
                 padding: 0;
@@ -385,10 +385,10 @@
                     opacity var(--mx-shell-sidebar-duration) var(--mx-shell-sidebar-easing);
                 color: var(--mx-color-text-heading);
                 top: 26px;
-                left: calc(var(--closed-sidebar-width) - var(--navsidebar-toggle-size) / 2);
+                left: calc(var(--closed-sidebar-width) - var(--navsidebar-toggle-size, 32px) / 2);
                 .mx-icon-filled,
                 .mx-icon-lined {
-                    line-height: var(--line-height-base);
+                    line-height: var(--line-height-base, 1.428571429);
                 }
                 &:focus-visible {
                     opacity: 1;
@@ -406,7 +406,7 @@
 
             &.mx-scrollcontainer-open {
                 .toggle-btn-sidebar {
-                    left: calc(var(--sidebar-size, var(--mx-shell-sidebar-width)) - var(--navsidebar-toggle-size) / 2);
+                    left: calc(var(--sidebar-size, var(--mx-shell-sidebar-width)) - var(--navsidebar-toggle-size, 32px) / 2);
                     rotate: 180deg;
                 }
                 .sidebar-brand-logo {
@@ -438,7 +438,7 @@
                     // room left of the name: sidebar minus the icon column and the sidebar padding
                     max-width: calc(
                         var(--mx-shell-sidebar-width) - var(--mx-shell-sidebar-width-collapsed) - 2 *
-                            var(--navsidebar-spacing)
+                            var(--navsidebar-spacing, 0)
                     );
                     // opening: width is back at once, the text fades in with the sidebar
                     transition: opacity var(--mx-shell-sidebar-duration) var(--mx-shell-sidebar-easing), max-width 0s;

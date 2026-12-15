@@ -9,10 +9,3 @@ $use-modern-client: false;
 //== Atlas Core has no exclusion switches of its own. The switches of the Atlas 4 look are in Atlas Legacy.
 // Glyphicons are a platform feature and keep their switch.
 $exclude-glyphicon: false;
-
-// Until WC-3706 makes the layouts neutral
-$exclude-spacing: false;
-$exclude-layout-atlas: false;
-$exclude-layout-atlas-phone: false;
-$exclude-layout-atlas-responsive: false;
-$exclude-layout-atlas-tablet: false;

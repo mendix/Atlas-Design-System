@@ -3,30 +3,32 @@
 // The neutral token layer that Atlas Core styles on (atlas-plan-tokens.md, WC-3704). Only the tokens that the
 // areas already moved onto it need are defined here; each area adds its own.
 //
-// NOT FINAL: the names wait for the review with the widget teams. Every token is defined in this file only and
-// its default reads a 4.x variable, so a rename touches this file, Atlas Legacy's _mx-tokens.scss and the places
-// that read the token.
+// NOT FINAL: the names wait for the review with the widget teams. Every token is defined in this file only, so a
+// rename touches this file, Atlas Legacy's _mx-tokens.scss and the places that read the token.
+//
+// The defaults are literal values: the Atlas Neutral values of the 4.x variables they replace. Atlas Core defines no
+// 4.x variable (atlas-plan-legacy.md, S2); Atlas Legacy maps every token onto its 4.x variable.
 //
 // The defaults sit in :where(:root), which has no specificity: any :root rule wins over them, whatever the module
 // order. Atlas Legacy maps the tokens onto the Atlas 4 values that way, and so can a theme or a design system.
 @mixin mx-tokens() {
     :where(:root) {
-        // Color. Defaults: the 4.x variable each token maps to.
-        --mx-color-surface: var(--bg-color-secondary);
-        --mx-color-surface-subtle: var(--grid-bg-hover);
-        --mx-color-secondary: var(--brand-default);
-        --mx-color-text: var(--font-color-default);
-        --mx-color-text-heading: var(--font-color-header);
-        --mx-color-text-muted: var(--font-color-detail);
-        --mx-color-text-subtle: var(--form-input-placeholder-color);
-        --mx-color-border: var(--border-color-default);
+        // Color
+        --mx-color-surface: #ffffff;
+        --mx-color-surface-subtle: #f6f7f9;
+        --mx-color-secondary: color-mix(in srgb, #243b53 5%, #e7e7e9);
+        --mx-color-text: color-mix(in srgb, #b8babf, #000 60%);
+        --mx-color-text-heading: #1b2330;
+        --mx-color-text-muted: #5b6573;
+        --mx-color-text-subtle: #8a94a2;
+        --mx-color-border: #e1e5ea;
 
         // Border width and spacing
-        --mx-border-width-default: var(--border-width-default);
-        --mx-space-2xs: var(--spacing-smallest);
-        --mx-space-xs: var(--spacing-smaller);
-        --mx-space-sm: var(--spacing-small);
-        --mx-space-md: var(--spacing-medium);
+        --mx-border-width-default: 1px;
+        --mx-space-2xs: 2px;
+        --mx-space-xs: 4px;
+        --mx-space-sm: 8px;
+        --mx-space-md: 16px;
 
         // App shell: the bars around the content (layouts). Each layout has one primary bar and at most one
         // secondary bar; the layouts decide which region plays which role. Atlas Core draws both bars light
@@ -44,14 +46,14 @@
             --mx-shell-#{$role}-edge: var(--mx-border-width-default) solid var(--mx-color-border);
         }
 
-        // App shell sizes. Defaults: the 4.x variables.
-        --mx-shell-sidebar-width: var(--navsidebar-width-open);
-        --mx-shell-sidebar-width-collapsed: var(--navsidebar-width-closed);
-        --mx-shell-sidebar-duration: var(--navsidebar-animation-duration);
-        --mx-shell-sidebar-easing: var(--navsidebar-animation-function);
-        --mx-shell-topbar-height: var(--topbar-minimalheight);
-        --mx-shell-topbar-height-phone: var(--m-header-height);
-        --mx-shell-logo-width: var(--brand-logo-width);
-        --mx-shell-logo-height: var(--brand-logo-height);
+        // App shell sizes
+        --mx-shell-sidebar-width: 232px;
+        --mx-shell-sidebar-width-collapsed: 52px;
+        --mx-shell-sidebar-duration: 250ms;
+        --mx-shell-sidebar-easing: ease-in;
+        --mx-shell-topbar-height: 48px;
+        --mx-shell-topbar-height-phone: 45px;
+        --mx-shell-logo-width: 32px;
+        --mx-shell-logo-height: 32px;
     }
 }

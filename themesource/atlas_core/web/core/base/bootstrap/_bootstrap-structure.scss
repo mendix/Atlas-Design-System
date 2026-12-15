@@ -172,7 +172,7 @@
     fieldset {
         padding: 0.35em 0.625em 0.75em;
         margin: 0 2px;
-        border: var(--border-default);
+        border: var(--border-default, 1px solid #e1e5ea);
     }
     legend {
         padding: 0;
