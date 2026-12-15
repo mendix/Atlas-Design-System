@@ -4,11 +4,10 @@
    Extra styling for phone layouts
 ========================================================================== */
 @mixin layout-atlas-phone() {
-    .layout-atlas-phone {
+    :where(.layout-atlas-phone) {
         .region-topbar {
-            min-height: var(--m-header-height);
+            min-height: var(--mx-shell-topbar-height-phone);
             border-style: none;
-            background: var(--m-header-bg);
 
             &::before {
                 display: none;
@@ -20,7 +19,7 @@
                 .glyphicon,
                 .mx-icon-lined,
                 .mx-icon-filled {
-                    margin-right: var(--spacing-medium);
+                    margin-right: var(--mx-space-md);
                 }
             }
         }

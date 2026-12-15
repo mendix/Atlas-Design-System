@@ -123,9 +123,9 @@
     // Animate transitions for toggleable sidebars
     .mx-scrollcontainer-left.mx-scrollcontainer-toggleable,
     .mx-scrollcontainer-right.mx-scrollcontainer-toggleable {
-        transition: flex-basis var(--navsidebar-animation-duration) var(--navsidebar-animation-function),
-            margin-right var(--navsidebar-animation-duration) var(--navsidebar-animation-function),
-            margin-left var(--navsidebar-animation-duration) var(--navsidebar-animation-function);
+        transition: flex-basis var(--navsidebar-animation-duration, 250ms) var(--navsidebar-animation-function, ease-in),
+            margin-right var(--navsidebar-animation-duration, 250ms) var(--navsidebar-animation-function, ease-in),
+            margin-left var(--navsidebar-animation-duration, 250ms) var(--navsidebar-animation-function, ease-in);
         z-index: 1;
     }
 
@@ -170,7 +170,7 @@
 
     // Push content aside animation
     .mx-scrollcontainer-push > :not(.mx-scrollcontainer-toggleable) {
-        transition: transform var(--navsidebar-animation-duration) var(--navsidebar-animation-function);
+        transition: transform var(--navsidebar-animation-duration, 250ms) var(--navsidebar-animation-function, ease-in);
     }
 
     .mx-scrollcontainer-push.mx-scrollcontainer-open > :not(.mx-scrollcontainer-toggleable) {
