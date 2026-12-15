@@ -4,23 +4,23 @@
     A list with a listening dataview
 ========================================================================== */
 .masterdetail {
-    background: #fff;
+    background: var(--mx-color-surface);
     .masterdetail-master {
-        border-right: var(--border-default);
+        border-right: var(--mx-border-width-default) solid var(--mx-color-border);
     }
     .masterdetail-detail {
-        padding: var(--spacing-large);
+        padding: var(--mx-space-lg);
     }
 }
 
 //== Variations
 //-------------------------------------------------------------------------------------------------------------------//
 .masterdetail-vertical {
-    background: #fff;
+    background: var(--mx-color-surface);
     .masterdetail-master {
-        border-bottom: var(--border-default);
+        border-bottom: var(--mx-border-width-default) solid var(--mx-color-border);
     }
     .masterdetail-detail {
-        padding: var(--spacing-large);
+        padding: var(--mx-space-lg);
     }
 }

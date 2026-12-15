@@ -1,7 +1,7 @@
 // Semantic tokens (--mx-*)
 //
-// The neutral token layer that Atlas Core styles on (atlas-plan-tokens.md, WC-3704). Only the tokens that the
-// areas already moved onto it need are defined here; each area adds its own.
+// The neutral token layer that Atlas Core and Atlas Web Content style on (atlas-plan-tokens.md, WC-3704). Only
+// the tokens that the areas and modules already moved onto it need are defined here; each adds its own.
 //
 // NOT FINAL: the names wait for the review with the widget teams. Every token is defined in this file only, so a
 // rename touches this file, Atlas Legacy's _mx-tokens.scss and the places that read the token.
@@ -22,13 +22,33 @@
         --mx-color-text-muted: #5b6573;
         --mx-color-text-subtle: #8a94a2;
         --mx-color-border: #e1e5ea;
+        --mx-color-background: #eef1f4;
+        --mx-color-text-inverse: #fff;
+        --mx-color-link: #243b53;
+        --mx-color-neutral-300: color-mix(in srgb, #b8babf, #fff 40%);
 
-        // Border width and spacing
+        // Color roles: fill, text on the fill, tinted background and text on it (Atlas Web Content)
+        @each $role, $color in (primary: #243b53, success: #2f6b4a, warning: #8a5a00, danger: #a8322d) {
+            --mx-color-#{$role}: #{$color};
+            --mx-color-#{$role}-subtle: color-mix(in srgb, #{$color}, #fff 90%);
+            --mx-color-on-#{$role}-subtle: color-mix(in srgb, #{$color}, #000 40%);
+        }
+        --mx-color-on-primary: #fff;
+        --mx-color-primary-100: color-mix(in srgb, #243b53, #fff 80%);
+
+        // Border width and radius, spacing
         --mx-border-width-default: 1px;
+        --mx-radius-default: 4px;
         --mx-space-2xs: 2px;
         --mx-space-xs: 4px;
         --mx-space-sm: 8px;
         --mx-space-md: 16px;
+        --mx-space-lg: 24px;
+
+        // Typography
+        --mx-font-size-md: 14px;
+        --mx-font-size-h1: 34px;
+        --mx-font-size-h3: 24px;
 
         // App shell: the bars around the content (layouts). Each layout has one primary bar and at most one
         // secondary bar; the layouts decide which region plays which role. Atlas Core draws both bars light
